@@ -28,11 +28,11 @@ SECRET_KEY = os.environ.get('SECRET_KEY') or 'django-insecure-b3r(d7&$-%9p9hj8ty
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 # Hosts are env-driven: ALLOWED_HOSTS comma list (empty/missing falls back
-# to '*' like the original default), plus the platform-provided
+# to localhost and 127.0.0.1), plus the platform-provided
 # DEPLOYMENT_HOSTNAME when present.
 _allowed_hosts = [
-    h.strip() for h in os.environ.get('ALLOWED_HOSTS', '*').split(',') if h.strip()
-] or ['*']
+    h.strip() for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h.strip()
+] or ['localhost', '127.0.0.1']
 _deployment_host = os.environ.get('DEPLOYMENT_HOSTNAME')
 if _deployment_host and _deployment_host not in _allowed_hosts:
     _allowed_hosts.append(_deployment_host)
